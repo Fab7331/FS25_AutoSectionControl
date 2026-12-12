@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<modDesc descVersion="92">
+    <author>Fab7331</author>
+    <version>1.0.1.0</version>
+    <title>
+        <en>Auto Section Control (all sprayers)</en>
+        <de>Automatische Teilbreitenschaltung (alle Spritzen)</de>
+    </title>
+    <description>
+        <en><![CDATA[Adds automatic section control to every sprayer - independent of the fill type (herbicide, liquid fertilizer, lime, ...).
+Sections switch off automatically over already sprayed area and outside of fields.
+With the automatic on, the boom is raised when the sprayer is off or all sections are off (e.g. on the headland) and lowered back to the manually set height when spraying resumes (sprayers with adjustable boom height).
+Area counter in the HUD: worked area today (starts at 0 every in-game day) and total, saved per sprayer, fertilizer spreader and slurry boom.
+
+SpreaderSectionControl: automatic section control for fertilizer spreaders and slurry trailing-shoe / trailing-hose booms that have manual sections. Sections are switched from the outside in, stop at the field boundary, the manually set working width is the upper limit and the rate follows the driving speed. On/off with T.
+
+Controls:
+- Ctrl + K: toggle automatic section control
+- Ctrl + L: reset sprayed-area memory for the current fill type
+- Ctrl + J: mouse mode for the HUD (drag to move, click + / - to change the application rate)]]></en>
+        <de><![CDATA[Fügt jeder Feldspritze eine automatische Teilbreitenschaltung hinzu - unabhängig vom Füllgut (Herbizid, Flüssigdünger, Kalk, ...).
+Teilbreiten schalten über bereits behandelten Flächen und außerhalb von Feldern automatisch ab.
+Bei eingeschalteter Automatik fährt das Gestänge hoch, wenn die Spritze aus ist oder alle Teilbreiten abgeschaltet sind (z. B. am Vorgewende), und beim Weiterspritzen wieder auf die von Hand eingestellte Höhe (Spritzen mit verstellbarer Gestängehöhe).
+Hektarzähler im HUD: bearbeitete Fläche heute (beginnt jeden Spieltag bei 0) und gesamt, pro Spritze, Düngerstreuer und Gülle-Gestänge gespeichert.
+
+SpreaderSectionControl: automatische Teilbreitenschaltung für Düngerstreuer und Gülle-Schleppschuh-/Schleppschlauch-Gestänge mit manueller Teilbreitenschaltung. Geschaltet wird von außen nach innen, an der Feldgrenze wird nicht weiter gestreut, die von Hand eingestellte Arbeitsbreite ist die Obergrenze und die Menge passt sich der Geschwindigkeit an. An/aus mit T.
+
+Steuerung:
+- Strg + K: Automatische Teilbreitenschaltung an/aus
+- Strg + L: Gespeicherte behandelte Fläche für das aktuelle Füllgut zurücksetzen
+- Strg + J: Maus-Modus für das HUD (ziehen zum Verschieben, + / - für die Ausbringmenge)]]></de>
+    </description>
+    <iconFilename>icon_autoSectionControl.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/register.lua"/>
+    </extraSourceFiles>
+
+    <actions>
+        <action name="ASC_TOGGLE" category="VEHICLE" axisType="HALF"/>
+        <action name="ASC_RESET" category="VEHICLE" axisType="HALF"/>
+        <action name="ASC_HUD_MOVE" category="VEHICLE" axisType="HALF"/>
+        <action name="SSC_TOGGLE" category="VEHICLE" axisType="HALF"/>
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="ASC_TOGGLE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_k"/>
+        </actionBinding>
+        <actionBinding action="ASC_RESET">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_l"/>
+        </actionBinding>
+        <actionBinding action="ASC_HUD_MOVE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_j"/>
+        </actionBinding>
+        <actionBinding action="SSC_TOGGLE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_t"/>
+        </actionBinding>
+    </inputBinding>
+
+    <l10n>
+        <text name="input_ASC_TOGGLE">
+            <en>Auto section control on/off</en>
+            <de>Auto-Teilbreitenschaltung an/aus</de>
+        </text>
+        <text name="input_ASC_RESET">
+            <en>Reset sprayed area memory</en>
+            <de>Behandelte Fläche zurücksetzen</de>
+        </text>
+        <text name="input_ASC_HUD_MOVE">
+            <en>Section HUD: mouse mode (move, application rate)</en>
+            <de>Teilbreiten-HUD: Maus-Modus (verschieben, Ausbringmenge)</de>
+        </text>
+        <text name="input_SSC_TOGGLE">
+            <en>SpreaderSectionControl on/off</en>
+            <de>SpreaderSectionControl an/aus</de>
+        </text>
+        <text name="ssc_name">
+            <en>Spreader sections</en>
+            <de>Streuer-Teilbreiten</de>
+        </text>
+        <text name="ssc_activated">
+            <en>Spreader sections: automatic on</en>
+            <de>Streuer-Teilbreiten: Automatik an</de>
+        </text>
+        <text name="ssc_deactivated">
+            <en>Spreader sections: automatic off</en>
+            <de>Streuer-Teilbreiten: Automatik aus</de>
+        </text>
+        <text name="asc_hudRate">
+            <en>Application rate</en>
+            <de>Ausbringmenge</de>
+        </text>
+        <text name="asc_hudSoundOn">
+            <en>Sound on</en>
+            <de>Ton an</de>
+        </text>
+        <text name="asc_hudSoundOff">
+            <en>Sound off</en>
+            <de>Ton aus</de>
+        </text>
+        <text name="asc_hudBoom">
+            <en>Boom control</en>
+            <de>Gestängeführung</de>
+        </text>
+        <text name="asc_hudBoomInfo">
+            <en>auto on headland</en>
+            <de>Auto am Vorgewende</de>
+        </text>
+        <text name="asc_hudBoomMin">
+            <en>Working height (min)</en>
+            <de>Arbeitshöhe (Min)</de>
+        </text>
+        <text name="asc_hudBoomMax">
+            <en>Headland (max)</en>
+            <de>Vorgewende (Max)</de>
+        </text>
+        <text name="asc_hudSetMin">
+            <en>SET</en>
+            <de>SET</de>
+        </text>
+        <text name="asc_hudSetMax">
+            <en>SET</en>
+            <de>SET</de>
+        </text>
+        <text name="asc_hudArea">
+            <en>Area counter</en>
+            <de>Hektarzähler</de>
+        </text>
+        <text name="asc_hudAreaDay">
+            <en>Area today</en>
+            <de>Hektar heute</de>
+        </text>
+        <text name="asc_hudAreaTotal">
+            <en>Area total</en>
+            <de>Hektar gesamt</de>
+        </text>
+        <text name="asc_hudSound">
+            <en>Sound</en>
+            <de>Ton</de>
+        </text>
+        <text name="asc_hudAreaReset">
+            <en>RESET</en>
+            <de>RESET</de>
+        </text>
+        <text name="asc_hudRatePF">
+            <en>Precision Farming</en>
+            <de>Precision Farming</de>
+        </text>
+        <text name="asc_hudTitle">
+            <en>Sections</en>
+            <de>Teilbreiten</de>
+        </text>
+        <text name="asc_hudAuto">
+            <en>Auto</en>
+            <de>Auto</de>
+        </text>
+        <text name="asc_hudMoveHint">
+            <en>Drag to move, click the buttons, x hides - Ctrl + J to finish</en>
+            <de>Ziehen zum Verschieben, Knöpfe anklicken, x blendet aus - Strg + J beendet</de>
+        </text>
+        <text name="asc_name">
+            <en>Auto section control</en>
+            <de>Auto-Teilbreiten</de>
+        </text>
+        <text name="asc_stateOn">
+            <en>ON</en>
+            <de>AN</de>
+        </text>
+        <text name="asc_stateOff">
+            <en>OFF</en>
+            <de>AUS</de>
+        </text>
+        <text name="asc_resetDone">
+            <en>Sprayed area memory reset</en>
+            <de>Behandelte Fläche zurückgesetzt</de>
+        </text>
+        <text name="asc_hudBoomControl">
+            <en>BoomControl</en>
+            <de>BoomControl</de>
+        </text>
+        <text name="asc_hudBoomControlTarget">
+            <en>BoomControl target</en>
+            <de>BoomControl Soll</de>
+        </text>
+        <text name="asc_hudBoomControlActual">
+            <en>Actual (sensors)</en>
+            <de>Ist (Sensoren)</de>
+        </text>
+    </l10n>
+</modDesc>

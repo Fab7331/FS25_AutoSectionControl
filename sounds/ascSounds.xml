@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<!-- Dezente Signaltoene der Auto-Teilbreitenschaltung (eigene Toene, klar
+     unterscheidbar von den GPS-Toenen des Spiels):
+     sectionsOn  = zwei kurze, aufsteigende Toene  (spritzen wieder)
+     sectionsOff = zwei kurze, absteigende Toene   (alle Teilbreiten aus) -->
+<ascSounds>
+    <sounds>
+        <sectionsOn file="sounds/ascOn.ogg">
+            <volume indoor="0.78" outdoor="0.78"/>
+        </sectionsOn>
+        <sectionsOff file="sounds/ascOff.ogg">
+            <volume indoor="0.78" outdoor="0.78"/>
+        </sectionsOff>
+    </sounds>
+</ascSounds>
